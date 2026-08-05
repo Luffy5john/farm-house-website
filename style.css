@@ -1,0 +1,660 @@
+/* ================= GLOBAL STYLE ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', Arial, sans-serif;
+    scroll-behavior:smooth;
+}
+
+
+body{
+
+    background:#f5fff5;
+    color:#333;
+    line-height:1.6;
+
+}
+
+
+section{
+
+    padding:50px 8%;
+    text-align:center;
+
+}
+
+
+h2{
+
+    color:black;
+    font-size:32px;
+    margin-bottom:25px;
+
+}
+
+
+p{
+
+    font-size:18px;
+
+}
+
+
+
+
+
+/* ================= HEADER ================= */
+
+
+header{
+
+    background:
+    linear-gradient(rgba(9, 93, 211, 0.402)),
+    url("IMG_0937.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    height:70vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+    text-align:center;
+
+}
+
+
+header h1{
+
+    font-size:55px;
+    margin:20px 0;
+
+}
+
+
+header p{
+
+    font-size:22px;
+
+}
+
+
+
+
+
+/* ================= MENU ================= */
+
+
+.top-menu{
+
+    background:black;
+    padding:15px;
+
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+
+    gap:15px;
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+}
+
+
+
+.top-menu a{
+
+    color:white;
+    text-decoration:none;
+
+    padding:10px 15px;
+
+    border-radius:20px;
+
+    transition:0.3s;
+
+}
+
+
+
+.top-menu a:hover{
+
+    background:black;
+
+}
+
+
+
+
+
+
+/* ================= HERO ================= */
+
+
+.hero{
+
+    background:#e8f5e9;
+
+    padding:80px 20px;
+
+}
+
+
+
+.hero h2{
+
+    font-size:40px;
+
+}
+
+
+button{
+
+    background:red;
+
+    color:white;
+
+    border:none;
+
+    padding:14px 35px;
+
+    border-radius:30px;
+
+    font-size:17px;
+
+    cursor:pointer;
+
+    margin-top:20px;
+
+}
+
+
+
+button:hover{
+
+    background:red;
+
+}
+
+
+
+
+
+
+
+/* ================= CARDS ================= */
+
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:25px;
+
+}
+
+
+
+.card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+
+    font-size:18px;
+
+    transition:0.3s;
+
+}
+
+
+
+.card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+
+
+
+
+
+/* ================= FOOD ================= */
+
+
+#food{
+
+    background:#fff8e1;
+
+}
+
+
+
+
+
+
+
+/* ================= GALLERY ================= */
+
+
+.images{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(250px,1fr));
+
+    gap:20px;
+
+}
+
+
+
+.images img{
+
+    width:100%;
+
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+    transition:0.3s;
+
+}
+
+
+
+.images img:hover{
+
+    transform:scale(1.05);
+
+}
+
+
+
+
+
+
+
+/* ================= PRICING ================= */
+
+
+table{
+
+    width:80%;
+
+    margin:auto;
+
+    border-collapse:collapse;
+
+    background:white;
+
+}
+
+
+
+table th{
+
+    background:#2e7d32;
+
+    color:white;
+
+}
+
+
+
+table th,
+table td{
+
+    padding:15px;
+
+    border:1px solid #ddd;
+
+    font-size:18px;
+
+}
+
+
+
+
+
+
+
+/* ================= REVIEWS ================= */
+
+
+.review{
+
+    background:white;
+
+    padding:25px;
+
+    margin:20px auto;
+
+    max-width:600px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+
+}
+
+
+.review h3{
+
+    color:#ffb300;
+
+}
+
+
+
+
+
+/* ================= FAQ ================= */
+
+
+details{
+
+    background:white;
+
+    margin:15px auto;
+
+    padding:20px;
+
+    max-width:700px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+
+
+summary{
+
+    font-size:18px;
+
+    color:#1b5e20;
+
+}
+
+
+
+
+
+
+
+/* ================= ONLINE PLATFORMS ================= */
+
+
+.platform-links{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:20px;
+
+}
+
+
+
+.platform-links a{
+
+    text-decoration:none;
+
+    background:#2e7d32;
+
+    color:white;
+
+    padding:12px 25px;
+
+    border-radius:30px;
+
+    transition:0.3s;
+
+}
+
+
+
+.platform-links a:hover{
+
+    background:#1b5e20;
+
+    transform:scale(1.05);
+
+}
+
+
+
+
+
+
+
+
+/* ================= CONTACT ================= */
+
+
+#contact{
+
+    background:#e8f5e9;
+
+}
+
+/* ================= SHARE ================= */
+
+#share{
+    padding:60px 8%;
+    text-align:center;
+    background:#f4fff4;
+}
+
+.share-btn{
+    margin-top:20px;
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#2e8b57;
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.share-btn:hover{
+    background:#1f6f43;
+    transform:scale(1.05);
+}
+
+
+
+
+
+/* ================= BOOKING FORM ================= */
+
+
+form{
+
+    max-width:600px;
+
+    margin:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+}
+
+
+
+input,
+textarea{
+
+    padding:15px;
+
+    border-radius:10px;
+
+    border:1px solid #ccc;
+
+    font-size:16px;
+
+}
+
+
+
+textarea{
+
+    height:120px;
+
+}
+
+
+
+
+
+
+
+/* ================= WHATSAPP BUTTON ================= */
+
+
+.whatsapp{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    background:#25D366;
+
+    color:white;
+
+    width:60px;
+
+    height:60px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:50%;
+
+    font-size:30px;
+
+    text-decoration:none;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+
+}
+
+
+
+
+
+
+
+/* ================= FOOTER ================= */
+
+
+footer{
+
+    background:#1b5e20;
+
+    color:white;
+
+    text-align:center;
+
+    padding:25px;
+
+}
+
+
+
+
+
+
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+
+@media(max-width:768px){
+
+
+header h1{
+
+    font-size:35px;
+
+}
+
+
+header p{
+
+    font-size:18px;
+
+}
+
+
+h2{
+
+    font-size:26px;
+
+}
+
+
+.top-menu{
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+
+section{
+
+    padding:40px 5%;
+
+}
+
+
+table{
+
+    width:100%;
+
+}
+
+
+.images img{
+
+    height:180px;
+
+}
+
+
+}
