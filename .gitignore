@@ -1,0 +1,15 @@
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore temporary files and folders
+*.tmp
+*.log
+temp*
+
+# Ignore common editor folders
+.vscode/
+.idea/
+
+# Ignore GitHub archive or generated files
+*.zip
