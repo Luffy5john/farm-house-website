@@ -275,8 +275,8 @@ if(bookingForm){
 // ================= IMAGE CLICK PREVIEW (LIGHTBOX) =================
 
 function bindLightbox() {
-    // Select all interactive thumbnails across sections
-    const galleryImages = document.querySelectorAll(".images img, .room-card img, .activity-card img");
+    // Select all interactive thumbnails across gallery and room sections
+    const galleryImages = document.querySelectorAll(".images img, .room-card img");
 
     galleryImages.forEach(image => {
         image.onclick = function() {
@@ -305,6 +305,16 @@ function bindLightbox() {
 
 // Run initially for any static/fallback images
 bindLightbox();
+
+// ================= NEWSLETTER FORM =================
+
+function handleNewsletter(event) {
+    event.preventDefault();
+    const form = event.target;
+    const successMsg = document.getElementById('newsletter-success');
+    form.style.display = 'none';
+    if (successMsg) successMsg.style.display = 'block';
+}
 
 // ================= DATE VALIDATION =================
 
@@ -341,7 +351,7 @@ if (topButton) {
 
 // ================= CARD ANIMATIONS =================
 
-const animatedCards = document.querySelectorAll(".card, .room-card, .activity-card");
+const animatedCards = document.querySelectorAll(".card, .room-card");
 
 const cardObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
