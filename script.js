@@ -38,9 +38,12 @@ async function loadGallery() {
 
             const container = document.getElementById('gallery-container');
             if (container) {
-                container.innerHTML = uniqueImages.map(item => `
-                    <img src="${item.image_url}" alt="${escapeHtml(item.caption || '')}" title="${escapeHtml(item.caption || '')}">
-                `).join('');
+                container.innerHTML = uniqueImages.map(item => {
+                    const thumbUrl = item.image_url.replace(/(\.[\w\d]+)$/i, '-thumb$1');
+                    return `
+                        <img src="${thumbUrl}" data-full="${item.image_url}" alt="${escapeHtml(item.caption || '')}" title="${escapeHtml(item.caption || '')}" loading="lazy">
+                    `;
+                }).join('');
                 bindLightbox();
             }
         }
@@ -272,14 +275,16 @@ if(bookingForm){
 // ================= IMAGE CLICK PREVIEW (LIGHTBOX) =================
 
 function bindLightbox() {
-    const galleryImages = document.querySelectorAll(".images img");
+    // Select all interactive thumbnails across sections
+    const galleryImages = document.querySelectorAll(".images img, .room-card img, .activity-card img");
 
     galleryImages.forEach(image => {
         image.onclick = function() {
+            const fullUrl = this.getAttribute("data-full") || this.src;
             let popup = document.createElement("div");
             popup.className = "image-popup";
             popup.innerHTML = `
-                <img src="${this.src}">
+                <img src="${fullUrl}">
                 <span>✖</span>
             `;
 

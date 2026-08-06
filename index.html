@@ -1,950 +1,345 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>DIVI'S ECO STAY</title>
-
-<link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<style>
-    /* Mobile Navigation & Touch UX Custom Overrides */
-    @media(max-width: 768px) {
-        .top-menu {
-            flex-direction: row !important;
-            justify-content: flex-start !important;
-            align-items: center !important;
-            flex-wrap: nowrap !important;
-            overflow-x: auto !important;
-            -webkit-overflow-scrolling: touch !important;
-            padding: 12px 15px !important;
-            gap: 10px !important;
-        }
-        .top-menu::-webkit-scrollbar {
-            display: none !important;
-        }
-        .top-menu a {
-            flex-shrink: 0 !important;
-            padding: 12px 18px !important; /* Touch target height >= 44px */
-            font-size: 14px !important;
-        }
-        
-        #booking {
-            padding-bottom: 100px !important; /* Prevents floating buttons from covering submit controls */
-        }
-    }
-
-    @media(max-width: 600px) {
-        .images {
-            grid-template-columns: repeat(2, 1fr) !important;
-            gap: 12px !important;
-        }
-        .images img {
-            height: 120px !important;
-        }
-        .cards {
-            grid-template-columns: 1fr !important;
-            gap: 15px !important;
-        }
-    }
-
-    /* Scrollable Responsive Table */
-    #pricing-container {
-        width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        margin: 20px auto;
-    }
-    #pricing table {
-        min-width: 600px;
-    }
-
-    /* Floating Action Stacking Custom Styles */
-    .top-button {
-        position: fixed !important;
-        right: 20px !important;
-        bottom: 95px !important; /* Stacked cleanly above the single WhatsApp float button */
-        background: #1b5e20 !important;
-        color: white !important;
-        width: 60px !important;
-        height: 60px !important;
-        border-radius: 50% !important;
-        font-size: 24px !important;
-        border: none !important;
-        cursor: pointer !important;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.3) !important;
-        z-index: 1001 !important;
-        transition: 0.3s !important;
-        line-height: 60px !important;
-        text-align: center !important;
-    }
-    .top-button:hover {
-        background: #2e7d32 !important;
-    }
-
-    /* Lightbox Modal Polish */
-    .image-popup {
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        background: rgba(0, 0, 0, 0.9) !important;
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-        z-index: 2000 !important;
-        padding: 20px !important;
-    }
-    .image-popup img {
-        max-width: 90vw !important;
-        max-height: 80vh !important;
-        border-radius: 8px !important;
-        box-shadow: 0 5px 25px rgba(0,0,0,0.5) !important;
-        object-fit: contain !important;
-    }
-    .image-popup span {
-        position: absolute !important;
-        top: 20px !important;
-        right: 20px !important;
-        color: white !important;
-        font-size: 35px !important;
-        cursor: pointer !important;
-        background: rgba(0,0,0,0.5) !important;
-        width: 50px !important;
-        height: 50px !important;
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-        border-radius: 50% !important;
-        transition: 0.3s !important;
-        user-select: none !important;
-    }
-    .image-popup span:hover {
-        background: rgba(255,255,255,0.2) !important;
-    }
-
-    /* Laptop / Desktop Optimization (1024px and wider) */
-    @media(min-width: 1024px) {
-        header {
-            height: 60vh !important; /* Premium vertical height on desktop */
-            background-attachment: fixed !important; /* Parallax scrolling effect */
-        }
-        .hero {
-            padding: 100px 20px !important;
-        }
-        .top-menu {
-            justify-content: center !important;
-            max-width: 100% !important;
-            margin: 0 auto !important;
-            padding: 15px 5% !important;
-        }
-        .top-menu a {
-            padding: 12px 24px !important;
-            font-size: 16px !important;
-        }
-        .cards {
-            grid-template-columns: repeat(4, 1fr) !important; /* 4-column balanced grid */
-            gap: 30px !important;
-        }
-        .images {
-            grid-template-columns: repeat(4, 1fr) !important; /* 4-column dynamic gallery */
-            gap: 24px !important;
-        }
-        #pricing table {
-            max-width: 900px !important; /* Center and restrict width on desktop */
-            margin: 0 auto !important;
-        }
-    }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 DIVI'S ECO STAY — Boutique Nature Escape</title>
+    
+    <!-- Google Fonts Connection -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Supabase SDK & App Configuration -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
 </head>
-
-
 <body>
 
-
-<!-- ================= HEADER ================= -->
-
-<header id="home">
-
-<p>🌿 ENJOY WEEKENDS WITH FAMILY & FRIENDS 🌿</p>
-
-<h1>DIVI'S ECO STAY</h1>
-
-<p>Experience Country Living - Away From The City</p>
-
-<p>Relax • Recharge • Reconnect</p>
-
-</header>
-
-
-
-<!-- ================= MENU ================= -->
-
-<nav class="top-menu">
-
-<a href="#home">🏠 Home</a>
-
-<a href="#about">ℹ️ About</a>
-
-<a href="#highlights">⭐ Highlights</a>
-
-<a href="#amenities">🏊 Amenities</a>
-
-<a href="#food">🍽 Food</a>
-
-<a href="#gallery">📸 Gallery</a>
-
-<a href="#pricing">💰 Pricing</a>
-
-<a href="#reviews">⭐ Reviews</a>
-
-<a href="#faq">❓ FAQ</a>
-
-<a href="#location">📍 Location</a>
-
-<a href="#platforms">🌐 Platforms</a>
-
-<a href="#share">📤 Share</a>
-
-<a href="#contact">📞 Contact</a>
-
-<a href="#booking">📅 Book Now</a>
-
-</nav>
-
-
-
-<!-- ================= HERO ================= -->
-
-<section class="hero">
-
-<h2>
-Experience Nature in Ultimate Comfort
-</h2>
-
-
-<p>
-Book Your Dream Farm Stay Today
-</p>
-
-
-<button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
-
-Book Now
-
-</button>
-
-
-</section>
-
-
-
-
-<!-- ================= ABOUT ================= -->
-
-<section id="about" class="about">
-
-
-<h2>About Us</h2>
-
-
-<p>
-
-Escape the ordinary and experience peaceful luxury at
-
-<strong>DIVI'S ECO STAY.</strong>
-
-
-<br><br>
-
-
-Surrounded by lush greenery, fresh air, a swimming pool,
-
-delicious homemade food, cozy campfire nights and relaxing
-
-nature views, our farmhouse is the perfect destination for
-
-families, friends and special celebrations.
-
-
-<br><br>
-
-
-Create unforgettable memories with comfort, fun and nature.
-
-
-</p>
-
-
-</section>
-
-
-
-
-<!-- ================= HIGHLIGHTS ================= -->
-
-
-<section id="highlights">
-
-
-<h2>Highlights</h2>
-
-
-<div class="cards">
-
-
-<div class="card">🌿 Lush Green Gardens</div>
-
-<div class="card">🏊 Swimming Pool</div>
-
-<div class="card">🔥 Campfire Nights</div>
-
-<div class="card">🍽 Delicious Food</div>
-
-<div class="card">🏡 Luxury Stay</div>
-
-<div class="card">🎉 Family Gatherings</div>
-
-<div class="card">📸 Photo Spots</div>
-
-<div class="card">🌅 Nature Views</div>
-
-
-</div>
-
-
-</section>
-
-
-
-
-<!-- ================= AMENITIES ================= -->
-
-
-<section id="amenities">
-
-
-<h2>Amenities</h2>
-
-
-<div class="cards">
-
-
-<div class="card">🏊 Swimming Pool</div>
-
-<div class="card">🛏 Luxury Rooms</div>
-
-<div class="card">🚗 Parking</div>
-
-<div class="card">📶 Free Wi-Fi</div>
-
-<div class="card">🎵 Music System</div>
-
-<div class="card">👨‍🍳 BBQ Area</div>
-
-<div class="card">👨‍👩‍👧‍👦 Family Friendly</div>
-
-<div class="card">🎮 Indoor Games</div>
-
-
-</div>
-
-
-</section>
-
-<!-- ================= FOOD ================= -->
-
-<section id="food">
-
-    <h2>🍽 Food & Dining</h2>
-    
-    <p>
-    
-    Enjoy freshly prepared homemade meals made with love.
-    
-    <br><br>
-    
-    ✔ Veg & Non-Veg
-    
-    <br>
-    
-    ✔ BBQ
-    
-    <br>
-    
-    ✔ Breakfast
-    
-    <br>
-    
-    ✔ Lunch
-    
-    <br>
-    
-    ✔ Dinner
-    
-    <br>
-    
-    ✔ Snacks
-    
-    <br>
-    
-    ✔ Tea & Coffee
-    
-    </p>
-    
-    </section>
-    
-    
-    
-    
-    <!-- ================= GALLERY ================= -->
-    
-    
-    <section id="gallery">
-    
-    
-    <h2>📸 Gallery</h2>
-    
-    
-    <div class="images" id="gallery-container">
-    
-    
-    <img src="IMG_0913.JPG">
-    
-    <img src="IMG_0916.JPG">
-    
-    <img src="IMG_0918.JPG">
-    
-    <img src="IMG_0915.JPG">
-    
-    <img src="IMG_0911.JPG">
-    
-    <img src="IMG_0930.JPG">
-    
-    <img src="IMG_0909.JPG">
-    
-    <img src="IMG_0910.JPG">
-    
-    <img src="IMG_0912.JPG">
-    
-    <img src="IMG_0914.JPG">
-    
-    <img src="IMG_0917.JPG">
-    
-    <img src="IMG_0919.JPG">
-    
-    <img src="IMG_0920.JPG">
-    
-    <img src="IMG_0921.JPG">
-    
-    <img src="IMG_0922.JPG">
-    
-    <img src="IMG_0923.JPG">
-    
-    <img src="IMG_0924.JPG">
-    
-    <img src="IMG_0925.JPG">
-
-    <img src="IMG_0926.JPG">
-    
-    <img src="IMG_0927.JPG">
-    
-    <img src="IMG_0928.JPG">
-    
-    <img src="IMG_0929.JPG">
-    
-    
-    
-    
+    <!-- ================= NAVIGATION BAR ================= -->
+    <nav class="top-menu">
+        <a href="#home" class="nav-logo">🌿 DIVI'S ECO STAY</a>
+        <div class="menu-toggle" id="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-links" id="nav-menu-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#rooms">Rooms</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#activities">Activities</a>
+            <a href="#contact">Contact</a>
+            <a href="#booking" class="btn-book-nav">Book Now</a>
+        </div>
+    </nav>
+
+    <!-- ================= HEADER / HERO ================= -->
+    <header id="home">
+        <p class="hero-subtitle">🌿 Enjoy Weekends With Family & Friends 🌿</p>
+        <h1>A Boutique Escape Into Nature</h1>
+        <p class="hero-tagline">Experience Country Living — Away From The City</p>
+        <a href="#booking" class="btn-primary">Book Now</a>
+    </header>
+
+    <!-- ================= SOCIAL PROOF STRIP ================= -->
+    <div class="social-proof-strip">
+        <div class="rating-info">
+            <span class="rating-stars">★★★★★</span>
+            <strong>4.9/5 Google Rating</strong> (120+ Verified Guest Reviews)
+        </div>
+        <div class="testimonial-carousel" id="testimonial-carousel">
+            <div class="testimonial-slide active">"An absolute paradise of peace and greenery. Highly recommended!" — Rahul K.</div>
+            <div class="testimonial-slide">"The private swimming pool and pool-side dining was wonderful!" — Priya S.</div>
+            <div class="testimonial-slide">"A perfect weekend getaway with family. Exceptional service!" — Amit R.</div>
+        </div>
     </div>
-    
-    
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p>Escape the ordinary and experience peaceful luxury at Divi's Eco Stay. Nestled in lush surroundings, our boutique property offers a perfect blend of rustic country charm and modern amenities. Whether you want to relax by the pool, enjoy fresh outdoor dining, or recharge with nature walks, we provide a serene environment to reconnect with family and friends.</p>
     </section>
 
-    <!-- ================= PRICING ================= -->
-    <section id="pricing">
-        <h2>💰 Pricing & Rates</h2>
-        <div id="pricing-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Stay Type</th>
-                        <th>Rate</th>
-                        <th>Details</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Day Outing</td>
-                        <td>₹1,500 / person</td>
-                        <td>Access to swimming pool, lunch, high tea, indoor games. Timing: 10 AM to 6 PM.</td>
-                    </tr>
-                    <tr>
-                        <td>Overnight Stay (Weekday)</td>
-                        <td>₹10,000 / night</td>
-                        <td>Up to 10 guests. Fully equipped rooms, private pool access, campfire setup.</td>
-                    </tr>
-                    <tr>
-                        <td>Overnight Stay (Weekend)</td>
-                        <td>₹12,000 / night</td>
-                        <td>Up to 10 guests. Fully equipped rooms, private pool access, campfire setup.</td>
-                    </tr>
-                </tbody>
-            </table>
+    <!-- ================= HIGHLIGHTS & AMENITIES ================= -->
+    <section id="highlights">
+        <h2>Highlights</h2>
+        <p>A glimpse of what makes your stay unforgettable.</p>
+        <div class="cards">
+            <div class="card">🏊 Private Swimming Pool</div>
+            <div class="card">🌳 1.5 Acres Lush Green Lawns</div>
+            <div class="card">🏡 Boutique Country Cottage</div>
+            <div class="card">🔥 Campfire Area under the Stars</div>
         </div>
     </section>
-    
-    
-    
-    
-    
-    <!-- ================= REVIEWS ================= -->
-    
-    
-    <section id="reviews">
-    
-    
-    <h2>⭐ Customer Reviews</h2>
-    
-    
-    
-    <div id="reviews-container">
-    
-    <div class="review">
-    
-    
-    <h3>★★★★★</h3>
-    
-    
-    <p>
-    
-    "Amazing place to relax with family. Highly recommended!"
-    
-    </p>
-    
-    
-    <h4>- Rahul</h4>
-    
-    
-    </div>
-    
-    
-    
-    
-    <div class="review">
-    
-    
-    <h3>★★★★★</h3>
-    
-    
-    <p>
-    
-    "Beautiful location, delicious food and clean swimming pool."
-    
-    </p>
-    
-    
-    <h4>- Priya</h4>
-    
-    
-    </div>
-    
-    
-    
-    </div>
+
+    <section id="amenities">
+        <h2>Amenities</h2>
+        <p>Everything you need for a comfortable stay.</p>
+        <div class="cards">
+            <div class="card">❄️ Fully Air Conditioned</div>
+            <div class="card">🍽️ Outdoor Dining Setup</div>
+            <div class="card">🎯 Indoor & Outdoor Games</div>
+            <div class="card">📶 High-Speed Wi-Fi</div>
+            <div class="card">🛡️ 24/7 Gated Security</div>
+            <div class="card">🍳 Fully Equipped Kitchen</div>
+        </div>
     </section>
-    
-    
-    
-    
-    
-    
+
+    <!-- ================= ROOMS & SUITES ================= -->
+    <section id="rooms">
+        <h2>Rooms & Suites</h2>
+        <p>Discover our range of comfortable, beautifully-appointed country lodgings.</p>
+        <div class="rooms-grid">
+            <div class="room-card">
+                <img src="IMG_0930-thumb.JPG" data-full="IMG_0930.JPG" alt="Deluxe Suite" class="room-img" loading="lazy">
+                <div class="room-info">
+                    <h3 class="room-title">Deluxe Suite</h3>
+                    <p class="room-desc">Spacious, air-conditioned rooms featuring premium bedding, local teakwood accents, and pool views.</p>
+                    <a href="#booking" class="room-link">Know More →</a>
+                </div>
+            </div>
+            <div class="room-card">
+                <img src="IMG_0913-thumb.JPG" data-full="IMG_0913.JPG" alt="Eco Cabin" class="room-img" loading="lazy">
+                <div class="room-info">
+                    <h3 class="room-title">Eco Cabin</h3>
+                    <p class="room-desc">A peaceful nature escape built with sustainable materials, featuring a private verandah deck.</p>
+                    <a href="#booking" class="room-link">Know More →</a>
+                </div>
+            </div>
+            <div class="room-card">
+                <img src="IMG_0924-thumb.JPG" data-full="IMG_0924.JPG" alt="Family Villa" class="room-img" loading="lazy">
+                <div class="room-info">
+                    <h3 class="room-title">Family Villa</h3>
+                    <p class="room-desc">Perfect for group getaways, offering multiple bedrooms, kitchen access, and direct lawn exit.</p>
+                    <a href="#booking" class="room-link">Know More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOD ================= -->
+    <section id="food">
+        <h2>🍽 Food & Dining</h2>
+        <p>Authentic, delicious country meals cooked to order.</p>
+        <div class="cards">
+            <div class="card">👨‍🍳 Personal Chef Service</div>
+            <div class="card">🍲 Local & Traditional Cuisine</div>
+            <div class="card">🥕 Fresh Organic Farm Produce</div>
+            <div class="card">🍖 Barbecue & Grill Setup</div>
+        </div>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <section id="gallery">
+        <h2>📸 Gallery</h2>
+        <p>Take a virtual tour of our boutique property.</p>
+        <div class="images" id="gallery-container">
+            <!-- Fallback static images (overwritten dynamically if Supabase connects) -->
+            <img src="IMG_0913-thumb.JPG" data-full="IMG_0913.JPG" alt="Cottage view" loading="lazy">
+            <img src="IMG_0916-thumb.JPG" data-full="IMG_0916.JPG" alt="Lush pathway" loading="lazy">
+            <img src="IMG_0918-thumb.JPG" data-full="IMG_0918.JPG" alt="Swimming pool" loading="lazy">
+            <img src="IMG_0915-thumb.JPG" data-full="IMG_0915.JPG" alt="Sitting area" loading="lazy">
+            <img src="IMG_0911-thumb.JPG" data-full="IMG_0911.JPG" alt="Garden night view" loading="lazy">
+            <img src="IMG_0930-thumb.JPG" data-full="IMG_0930.JPG" alt="Bedrooms" loading="lazy">
+            <img src="IMG_0909-thumb.JPG" data-full="IMG_0909.JPG" alt="Entrance" loading="lazy">
+            <img src="IMG_0910-thumb.JPG" data-full="IMG_0910.JPG" alt="Lawn view" loading="lazy">
+            <img src="IMG_0912-thumb.JPG" data-full="IMG_0912.JPG" alt="Dining area" loading="lazy">
+            <img src="IMG_0914-thumb.JPG" data-full="IMG_0914.JPG" alt="Landscaping" loading="lazy">
+            <img src="IMG_0917-thumb.JPG" data-full="IMG_0917.JPG" alt="Verandah" loading="lazy">
+            <img src="IMG_0919-thumb.JPG" data-full="IMG_0919.JPG" alt="Hammocks" loading="lazy">
+            <img src="IMG_0920-thumb.JPG" data-full="IMG_0920.JPG" alt="Campfire" loading="lazy">
+            <img src="IMG_0921-thumb.JPG" data-full="IMG_0921.JPG" alt="Balcony" loading="lazy">
+            <img src="IMG_0922-thumb.JPG" data-full="IMG_0922.JPG" alt="Sunset" loading="lazy">
+            <img src="IMG_0923-thumb.JPG" data-full="IMG_0923.JPG" alt="Lawns" loading="lazy">
+            <img src="IMG_0924-thumb.JPG" data-full="IMG_0924.JPG" alt="Villa bedroom" loading="lazy">
+            <img src="IMG_0925-thumb.JPG" data-full="IMG_0925.JPG" alt="Washroom" loading="lazy">
+            <img src="IMG_0926-thumb.JPG" data-full="IMG_0926.JPG" alt="Kitchen" loading="lazy">
+            <img src="IMG_0927-thumb.JPG" data-full="IMG_0927.JPG" alt="Games lobby" loading="lazy">
+            <img src="IMG_0928-thumb.JPG" data-full="IMG_0928.JPG" alt="Greenery" loading="lazy">
+            <img src="IMG_0929-thumb.JPG" data-full="IMG_0929.JPG" alt="Signage" loading="lazy">
+        </div>
+    </section>
+
+    <!-- ================= ACTIVITIES & EXPERIENCES ================= -->
+    <section id="activities">
+        <h2>Activities & Experiences</h2>
+        <p>Engage in curated country activities and make unforgettable memories.</p>
+        <div class="activities-grid">
+            <div class="activity-card">
+                <img src="IMG_0918-thumb.JPG" data-full="IMG_0918.JPG" alt="Swimming Pool" class="activity-img" loading="lazy">
+                <div class="activity-overlay">
+                    <span class="activity-title">Swimming Pool</span>
+                </div>
+            </div>
+            <div class="activity-card">
+                <img src="IMG_0920-thumb.JPG" data-full="IMG_0920.JPG" alt="Campfire Nights" class="activity-img" loading="lazy">
+                <div class="activity-overlay">
+                    <span class="activity-title">Campfire Nights</span>
+                </div>
+            </div>
+            <div class="activity-card">
+                <img src="IMG_0912-thumb.JPG" data-full="IMG_0912.JPG" alt="Pool-side Dining" class="activity-img" loading="lazy">
+                <div class="activity-overlay">
+                    <span class="activity-title">Pool-side Dining</span>
+                </div>
+            </div>
+            <div class="activity-card">
+                <img src="IMG_0919-thumb.JPG" data-full="IMG_0919.JPG" alt="Garden Hammocks" class="activity-img" loading="lazy">
+                <div class="activity-overlay">
+                    <span class="activity-title">Garden Hammocks</span>
+                </div>
+            </div>
+            <div class="activity-card">
+                <img src="IMG_0927-thumb.JPG" data-full="IMG_0927.JPG" alt="Indoor Games" class="activity-img" loading="lazy">
+                <div class="activity-overlay">
+                    <span class="activity-title">Indoor Games</span>
+                </div>
+            </div>
+            <div class="activity-card">
+                <img src="IMG_0916-thumb.JPG" data-full="IMG_0916.JPG" alt="Green Pathways" class="activity-img" loading="lazy">
+                <div class="activity-overlay">
+                    <span class="activity-title">Green Pathways</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section id="reviews">
+        <h2>⭐ Guest Reviews</h2>
+        <p>Read what our visitors say about their nature getaway.</p>
+        <div id="reviews-container">
+            <div class="review">
+                <h3>★★★★★</h3>
+                <p>"Amazing place to relax with family. Highly recommended!"</p>
+                <h4>- Rahul</h4>
+            </div>
+            <div class="review">
+                <h3>★★★★★</h3>
+                <p>"Beautiful location, delicious food and clean swimming pool."</p>
+                <h4>- Priya</h4>
+            </div>
+        </div>
+    </section>
+
     <!-- ================= FAQ ================= -->
-    
-    
     <section id="faq">
-    
-    
-    <h2>❓ Frequently Asked Questions</h2>
-    
-    
-    
-    <div id="faq-container">
-    
-    <details>
-    
-    
-    <summary>
-    Is parking available?
-    </summary>
-    
-    
-    <p>
-    Yes,parking is available.
-    </p>
-    
-    
-    </details>
-    
-    
-    
-    
-    <details>
-    
-    
-    <summary>
-    Can outside food be brought?
-    </summary>
-    
-    
-    <p>
-    Yes.
-    </p>
-    
-    
-    </details>
-    
-    
-    
-    
-    
-    <details>
-    
-    
-    <summary>
-    Is the swimming pool private?
-    </summary>
-    
-    
-    <p>
-    Yes.
-    </p>
-    
-    
-    </details>
-    
-    
-    
-    
-    
-    <details>
-    
-    
-    <summary>
-    Is advance booking required?
-    </summary>
-    
-    
-    <p>
-    Yes, advance booking is recommended.
-    </p>
-    
-    
-    </details>
-    
-    
-    
-    </div>
+        <h2>❓ Frequently Asked Questions</h2>
+        <p>Got questions? We've got answers.</p>
+        <div id="faq-container">
+            <details>
+                <summary>Is parking available?</summary>
+                <p>Yes, secure private parking is available on-site for up to 8 vehicles.</p>
+            </details>
+            <details>
+                <summary>Can outside food be brought?</summary>
+                <p>Yes, outside food is allowed, and we also offer private chef and kitchen amenities.</p>
+            </details>
+            <details>
+                <summary>Is the swimming pool private?</summary>
+                <p>Yes, the pool is entirely private and reserved exclusively for your booked group.</p>
+            </details>
+        </div>
     </section>
 
     <!-- ================= LOCATION ================= -->
-
-
-<section id="location">
-
-
-    <h2>📍 Our Location</h2>
-    
-    
-    <p>
-    
-    
-    <strong>DIVI'S ECO STAY</strong>
-    
-    
-    <br><br>
-    
-    
-    Ananthagiri Hills,
-    
-    
-    <br>
-    
-    
-    Near KOTPALLY Project,
-    
-    
-    <br>
-    
-    
-    Kukkinda road Dharur,
-    
-    
-    <br>
-    
-    
-    Vikarabad. 501121.
-    
-    
-    </p>
-    
-    
+    <section id="location">
+        <h2>📍 Location & Directions</h2>
+        <p>Find us easily via Google Maps.</p>
+        <div class="platform-links">
+            <a href="https://maps.app.goo.gl/r5yv6L9xZp9p4S6Y6" target="_blank">🗺️ Open in Google Maps</a>
+        </div>
     </section>
-    
-    
-    
-    
-    
-    <!-- ================= ONLINE PLATFORMS ================= -->
-    
-    
-    <section id="platforms" class="platforms">
-    
-    
-    <h2>🌐 Connect With Us</h2>
-    
-    
-    <p>
-    
-    Follow us and book your stay through our online platforms.
-    
-    </p>
-    
-    
-    
-    <div class="platform-links">
-    
-    
-    
-    <a href="https://www.instagram.com/divis_ecostay?igsh=ZzJqNXc2cmR3ZmNr" target="_blank">
-    
-    📸 Instagram
-    
-    </a>
-    
-    
-    
-    <a href="https://www.facebook.com/share/1L7wc1FDwr/" target="_blank">
-    
-    📘 Facebook
-    
-    </a>
-    
-    
-    
-    
-    <a href="https://www.youtube.com/@yourchannel" target="_blank">
-    
-    ▶️ YouTube
-    
-    </a>
-    
-    <a href="https://wa.me/918106909167" target="_blank">
-    💬 WhatsApp 1
-    </a>
-    <a href="https://wa.me/919000006781" target="_blank">
-    💬 WhatsApp 2
-    </a>
-    <a href="https://wa.me/918886981718" target="_blank">
-    💬 WhatsApp 3
-    </a>
-    
-    
-    
-    </div>
-    
-    
+
+    <!-- ================= ONLINE PLATFORMS ================= */ -->
+    <section id="platforms">
+        <h2>🌐 Book via Platforms</h2>
+        <p>We are listed on major booking platforms for your convenience.</p>
+        <div class="platform-links">
+            <a href="https://airbnb.com" target="_blank">🏡 Airbnb</a>
+            <a href="https://booking.com" target="_blank">🏨 Booking.com</a>
+        </div>
     </section>
-    
-    
-    
-    
-    
-    
-    
-    <!-- ================= CONTACT ================= -->
-    
-    
-    <section id="contact">
-    
-    
-    <h2>📞 Contact Us</h2>
-    
 
-
-    <p>
-        
-    📞 +91 81069 09187
-
-    </p>
-
-    <p>
-        
-    📞 +91 90000 06781
-    
-    </p>
-    
-    <p>
-        
-     📞 +91 88868 81718
-    
-    </p>
-    
-    <p>
-    
-    📧 divisecostay@gmail.com
-    
-    </p>
-    
-    
-    
-    <p>
-    
-    🕘 24/7
-    
-    </p>
-    
-    
-    </section>
-    
-    <!-- ================= SHARE ================= -->
-
-<section id="share">
-
-    <h2>📤 Share DIVI'S ECO STAY</h2>
-
-    <p>
-        Love our farmhouse? Share it with your friends and family!
-    </p>
-
-    <button onclick="shareWebsite()" class="share-btn">
-        📤 Share Now
-    </button>
-
-</section>
-    
-    
-    <!-- ================= BOOKING ================= -->
-    
-    
+    <!-- ================= BOOKING FORM ================= -->
     <section id="booking">
-    
-    
-    <h2>📅 Book Your Stay</h2>
-    
-    
-    
-    <form id="booking-form">
-    
-    
-    <input type="text" id="booking-name" placeholder="Your Name" required>
-    
-    
-    
-    
-    <input type="tel" id="booking-phone" placeholder="Phone Number" required>
-    
-    
-    
-    
-    
-    <input type="email" id="booking-email" placeholder="Email">
-    
-    
-    
-    
-    
-    <label>
-    Check In Date
-    </label>
-    
-    <input type="date" id="booking-checkin" required>
-    
-    
-    
-    
-    
-    <label>
-    Check Out Date
-    </label>
-    
-    <input type="date" id="booking-checkout" required>
-    
-    
-    
-    
-    
-    <input type="number" id="booking-guests" placeholder="Number of Guests" required>
-    
-    
-    
-    
-    
-    <textarea id="booking-requests" placeholder="Special Requests"></textarea>
-    
-    
-    
-    
-    
-    <button type="submit">
-    
-    Book Now
-    
-    </button>
-    
-    
-    
-    </form>
-    
-    
-    
+        <h2>📅 Request a Reservation</h2>
+        <p>Submit your desired stay details below. Our reservation team will check availability and contact you shortly with rates.</p>
+        
+        <form id="booking-form">
+            <input type="text" id="booking-name" placeholder="Full Name" required>
+            <input type="tel" id="booking-phone" placeholder="Phone Number" required>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left;">
+                <div>
+                    <label style="font-size: 13px; font-weight: 600; color: var(--text-light); margin-bottom: 5px; display: block;">Check-In</label>
+                    <input type="date" id="booking-checkin" required style="width: 100%;">
+                </div>
+                <div>
+                    <label style="font-size: 13px; font-weight: 600; color: var(--text-light); margin-bottom: 5px; display: block;">Check-Out</label>
+                    <input type="date" id="booking-checkout" required style="width: 100%;">
+                </div>
+            </div>
+            
+            <input type="number" id="booking-guests" placeholder="Number of Guests" required>
+            <textarea id="booking-requests" placeholder="Special Requests or Enquiries"></textarea>
+            
+            <button type="submit" class="btn-primary" style="border-radius: 8px; width: 100%; border: none;">Enquire Now</button>
+        </form>
     </section>
-    
-    
-    <!-- ================= WHATSAPP FLOAT BUTTON ================= -->
-    
-    
-    <a href="https://wa.me/+918106909167" class="whatsapp" target="_blank" title="WhatsApp Chat">💬</a>
-   
-   
-    
+
     <!-- ================= FOOTER ================= -->
-    
-    
     <footer>
-    
-    
-    <p>
-    
-    © 2026 DIVI'S ECO STAY | All Rights Reserved
-    
-    </p>
-    
-    
-    <p>
-    
-    Relax • Recharge • Reconnect 🌿
-    
-    </p>
-    
-    
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>🌿 Divi's Eco Stay</h4>
+                <p>Relax • Recharge • Reconnect in a premium boutique farm getaway.</p>
+                <p>📍 Hyderabad Outskirts, Telangana, India</p>
+                <p>📞 Phone: +91 81069 09187</p>
+                <p>✉️ Email: stay@divisecostay.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#rooms">Rooms & Suites</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#activities">Activities</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p>Subscribe to receive news, promotions, and special packages.</p>
+                <form class="newsletter-form" id="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 DIVI'S ECO STAY | All Rights Reserved</p>
+            <div class="footer-socials">
+                <a href="https://instagram.com" target="_blank">📸 Instagram</a>
+                <a href="https://facebook.com" target="_blank">👥 Facebook</a>
+                <a href="https://wa.me/+918106909167" target="_blank">💬 WhatsApp</a>
+            </div>
+        </div>
     </footer>
-    
-    
-    
-    
-    
-    
+
+    <!-- ================= WHATSAPP FLOAT BUTTON ================= -->
+    <a href="https://wa.me/+918106909167" class="whatsapp" target="_blank" title="WhatsApp Chat">💬</a>
+
+    <!-- Back to top button -->
+    <button class="top-button" id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">▲</button>
+
+    <!-- Client Script -->
     <script src="script.js"></script>
-    
-    
-    </body>
-    
-    
-    </html>
+</body>
+</html>

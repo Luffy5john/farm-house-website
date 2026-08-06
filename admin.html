@@ -10,25 +10,25 @@
     <script src="config.js"></script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', Arial, sans-serif; }
-        body { background-color: #f4f7f6; color: #333; }
+        body { background-color: #FBF8F3; color: #333; }
         
         /* Auth Screen */
-        #auth-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #e8f5e9; }
-        .auth-card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
-        .auth-card h2 { color: #1b5e20; margin-bottom: 20px; font-size: 24px; }
+        #auth-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #F5EFE6; }
+        .auth-card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(193, 102, 58, 0.1); width: 100%; max-width: 400px; text-align: center; }
+        .auth-card h2 { color: #C1663A; margin-bottom: 20px; font-size: 24px; }
         .auth-card input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; }
-        .auth-card button { width: 100%; padding: 12px; background: #2e7d32; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; margin-top: 15px; transition: 0.3s; }
-        .auth-card button:hover { background: #1b5e20; }
+        .auth-card button { width: 100%; padding: 12px; background: #C1663A; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; margin-top: 15px; transition: 0.3s; }
+        .auth-card button:hover { background: #A54F26; }
         .error-msg { color: #d32f2f; font-size: 14px; margin-top: 10px; display: none; }
 
         /* Dashboard Screen */
         #dashboard-container { display: none; }
-        nav.admin-nav { background: #1b5e20; color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; }
+        nav.admin-nav { background: #C1663A; color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; }
         nav.admin-nav h1 { font-size: 20px; font-weight: 600; }
         .btn-logout { background: #d32f2f; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
 
         main.admin-content { padding: 40px 5%; max-width: 1200px; margin: auto; }
-        .section-title { font-size: 22px; color: #1b5e20; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .section-title { font-size: 22px; color: #C1663A; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
         .live-badge { background: #4caf50; color: white; font-size: 12px; padding: 4px 10px; border-radius: 12px; text-transform: uppercase; letter-spacing: 1px; animation: pulse 2s infinite; }
 
         @keyframes pulse {
