@@ -70,6 +70,20 @@
                 text-align: center;
             }
         }
+
+        /* Desktop Spacing & Column Alignments */
+        @media(min-width: 1024px) {
+            main.admin-content {
+                max-width: 1400px !important;
+                padding: 40px !important;
+            }
+            th:nth-child(1), td:nth-child(1) { width: 30%; } /* Guest name & email */
+            th:nth-child(2), td:nth-child(2) { width: 15%; } /* Contact phone */
+            th:nth-child(3), td:nth-child(3) { width: 20%; } /* Dates */
+            th:nth-child(4), td:nth-child(4) { width: 10%; } /* Guests count */
+            th:nth-child(5), td:nth-child(5) { width: 10%; } /* Status */
+            th:nth-child(6), td:nth-child(6) { width: 15%; } /* Actions */
+        }
     </style>
 </head>
 <body>

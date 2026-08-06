@@ -128,6 +128,39 @@
     .image-popup span:hover {
         background: rgba(255,255,255,0.2) !important;
     }
+
+    /* Laptop / Desktop Optimization (1024px and wider) */
+    @media(min-width: 1024px) {
+        header {
+            height: 60vh !important; /* Premium vertical height on desktop */
+            background-attachment: fixed !important; /* Parallax scrolling effect */
+        }
+        .hero {
+            padding: 100px 20px !important;
+        }
+        .top-menu {
+            justify-content: center !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
+            padding: 15px 5% !important;
+        }
+        .top-menu a {
+            padding: 12px 24px !important;
+            font-size: 16px !important;
+        }
+        .cards {
+            grid-template-columns: repeat(4, 1fr) !important; /* 4-column balanced grid */
+            gap: 30px !important;
+        }
+        .images {
+            grid-template-columns: repeat(4, 1fr) !important; /* 4-column dynamic gallery */
+            gap: 24px !important;
+        }
+        #pricing table {
+            max-width: 900px !important; /* Center and restrict width on desktop */
+            margin: 0 auto !important;
+        }
+    }
 </style>
 </head>
 
