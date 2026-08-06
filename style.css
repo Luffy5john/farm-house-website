@@ -1019,3 +1019,49 @@ footer a:hover {
 .footer-socials a svg {
     flex-shrink: 0;
 }
+
+/* ================= LOCATION MAP ================= */
+.map-wrapper {
+    margin-top: 30px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+}
+
+.map-btn-row {
+    display: flex;
+    gap: 14px;
+    margin-top: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-directions {
+    display: inline-block;
+    padding: 12px 28px;
+    background: transparent;
+    color: var(--accent-terracotta);
+    border: 2px solid var(--accent-terracotta);
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.btn-directions:hover {
+    background: var(--accent-terracotta);
+    color: white;
+}
+
+@media(max-width: 600px) {
+    .map-btn-row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .map-wrapper iframe {
+        height: 280px !important;
+    }
+}
