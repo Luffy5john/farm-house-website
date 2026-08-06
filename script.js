@@ -224,51 +224,64 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 
 const bookingForm = document.getElementById("booking-form");
 
+// Send WhatsApp notification to owner with booking details
+function notifyOwnerWhatsApp(name, phone, checkIn, checkOut, guests, requests) {
+    const ownerPhone = "918106909167"; // Primary WhatsApp number
+    const msg = `🌿 *New Booking Enquiry — DIVI'S ECO STAY*\n\n` +
+        `👤 *Name:* ${name}\n` +
+        `📞 *Phone:* ${phone}\n` +
+        `📅 *Check-In:* ${checkIn || 'Not specified'}\n` +
+        `📅 *Check-Out:* ${checkOut || 'Not specified'}\n` +
+        `👨‍👩‍👧 *Guests:* ${guests || 'Not specified'}\n` +
+        `📝 *Requests:* ${requests || 'None'}\n\n` +
+        `Reply to confirm availability.`;
+    const url = `https://wa.me/${ownerPhone}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+}
+
 if(bookingForm){
     bookingForm.addEventListener("submit", async function(e){
         e.preventDefault();
 
-        let name = document.getElementById('booking-name').value;
-        let phone = document.getElementById('booking-phone').value;
+        let name = document.getElementById('booking-name').value.trim();
+        let phone = document.getElementById('booking-phone').value.trim();
         let checkIn = document.getElementById('booking-checkin').value;
         let checkOut = document.getElementById('booking-checkout').value;
         let guests = parseInt(document.getElementById('booking-guests').value);
-        let requests = document.getElementById('booking-requests').value;
+        let requests = document.getElementById('booking-requests').value.trim();
 
         if (name === "" || phone === "") {
             alert("Please enter your Name and Phone Number");
             return;
         }
 
+        // Save to Supabase if connected
         if (supabaseClient) {
             try {
                 const { error } = await supabaseClient.from('bookings').insert([{
                     full_name: name,
                     phone: phone,
-                    email: null, // Removed email field from frontend
+                    email: null,
                     check_in: checkIn,
                     check_out: checkOut,
                     guests: guests,
                     special_requests: requests || null,
                     status: 'pending'
                 }]);
-
                 if (error) throw error;
-
-                alert(
-                    "Thank you " + name + " 🌿\n\nYour enquiry has been received.\n\nOur team will check availability and contact you shortly."
-                );
-                bookingForm.reset();
             } catch (err) {
-                console.error("Booking submission failed:", err);
-                alert("There was an error saving your enquiry. Please check your connection or contact us directly.");
+                console.error("Booking DB save failed:", err);
+                // Continue — still send WhatsApp notification below
             }
-        } else {
-            alert(
-                "Thank you " + name + " 🌿\n\nYour enquiry has been received (Offline Mode).\n\nWe will contact you shortly."
-            );
-            bookingForm.reset();
         }
+
+        // Always notify owner via WhatsApp (works online and offline)
+        notifyOwnerWhatsApp(name, phone, checkIn, checkOut, guests, requests);
+
+        alert(
+            "Thank you " + name + " 🌿\n\nYour enquiry has been received!\n\nOur team will check availability and contact you shortly on " + phone + "."
+        );
+        bookingForm.reset();
     });
 }
 
