@@ -175,7 +175,7 @@ p {
 
 /* ================= HEADER & HERO ================= */
 header {
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url("IMG_0937.jpg");
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url("IMG_0979-compressed.JPG");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
