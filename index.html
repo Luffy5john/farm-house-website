@@ -10,7 +10,125 @@
 <title>DIVI'S ECO STAY</title>
 
 <link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<style>
+    /* Mobile Navigation & Touch UX Custom Overrides */
+    @media(max-width: 768px) {
+        .top-menu {
+            flex-direction: row !important;
+            justify-content: flex-start !important;
+            align-items: center !important;
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+            padding: 12px 15px !important;
+            gap: 10px !important;
+        }
+        .top-menu::-webkit-scrollbar {
+            display: none !important;
+        }
+        .top-menu a {
+            flex-shrink: 0 !important;
+            padding: 12px 18px !important; /* Touch target height >= 44px */
+            font-size: 14px !important;
+        }
+        
+        #booking {
+            padding-bottom: 100px !important; /* Prevents floating buttons from covering submit controls */
+        }
+    }
 
+    @media(max-width: 600px) {
+        .images {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 12px !important;
+        }
+        .images img {
+            height: 120px !important;
+        }
+        .cards {
+            grid-template-columns: 1fr !important;
+            gap: 15px !important;
+        }
+    }
+
+    /* Scrollable Responsive Table */
+    #pricing-container {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 20px auto;
+    }
+    #pricing table {
+        min-width: 600px;
+    }
+
+    /* Floating Action Stacking Custom Styles */
+    .top-button {
+        position: fixed !important;
+        right: 20px !important;
+        bottom: 95px !important; /* Stacked cleanly above the single WhatsApp float button */
+        background: #1b5e20 !important;
+        color: white !important;
+        width: 60px !important;
+        height: 60px !important;
+        border-radius: 50% !important;
+        font-size: 24px !important;
+        border: none !important;
+        cursor: pointer !important;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3) !important;
+        z-index: 1001 !important;
+        transition: 0.3s !important;
+        line-height: 60px !important;
+        text-align: center !important;
+    }
+    .top-button:hover {
+        background: #2e7d32 !important;
+    }
+
+    /* Lightbox Modal Polish */
+    .image-popup {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: rgba(0, 0, 0, 0.9) !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        z-index: 2000 !important;
+        padding: 20px !important;
+    }
+    .image-popup img {
+        max-width: 90vw !important;
+        max-height: 80vh !important;
+        border-radius: 8px !important;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.5) !important;
+        object-fit: contain !important;
+    }
+    .image-popup span {
+        position: absolute !important;
+        top: 20px !important;
+        right: 20px !important;
+        color: white !important;
+        font-size: 35px !important;
+        cursor: pointer !important;
+        background: rgba(0,0,0,0.5) !important;
+        width: 50px !important;
+        height: 50px !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        border-radius: 50% !important;
+        transition: 0.3s !important;
+        user-select: none !important;
+    }
+    .image-popup span:hover {
+        background: rgba(255,255,255,0.2) !important;
+    }
+</style>
 </head>
 
 
@@ -261,7 +379,7 @@ Create unforgettable memories with comfort, fun and nature.
     <h2>📸 Gallery</h2>
     
     
-    <div class="images">
+    <div class="images" id="gallery-container">
     
     
     <img src="IMG_0913.JPG">
@@ -315,12 +433,43 @@ Create unforgettable memories with comfort, fun and nature.
     
     
     </section>
-    
-    
-    
-    
-    
 
+    <!-- ================= PRICING ================= -->
+    <section id="pricing">
+        <h2>💰 Pricing & Rates</h2>
+        <div id="pricing-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Stay Type</th>
+                        <th>Rate</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Day Outing</td>
+                        <td>₹1,500 / person</td>
+                        <td>Access to swimming pool, lunch, high tea, indoor games. Timing: 10 AM to 6 PM.</td>
+                    </tr>
+                    <tr>
+                        <td>Overnight Stay (Weekday)</td>
+                        <td>₹10,000 / night</td>
+                        <td>Up to 10 guests. Fully equipped rooms, private pool access, campfire setup.</td>
+                    </tr>
+                    <tr>
+                        <td>Overnight Stay (Weekend)</td>
+                        <td>₹12,000 / night</td>
+                        <td>Up to 10 guests. Fully equipped rooms, private pool access, campfire setup.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    
+    
+    
+    
     
     <!-- ================= REVIEWS ================= -->
     
@@ -331,6 +480,8 @@ Create unforgettable memories with comfort, fun and nature.
     <h2>⭐ Customer Reviews</h2>
     
     
+    
+    <div id="reviews-container">
     
     <div class="review">
     
@@ -373,6 +524,7 @@ Create unforgettable memories with comfort, fun and nature.
     
     
     
+    </div>
     </section>
     
     
@@ -389,6 +541,8 @@ Create unforgettable memories with comfort, fun and nature.
     <h2>❓ Frequently Asked Questions</h2>
     
     
+    
+    <div id="faq-container">
     
     <details>
     
@@ -463,6 +617,7 @@ Create unforgettable memories with comfort, fun and nature.
     
     
     
+    </div>
     </section>
 
     <!-- ================= LOCATION ================= -->
@@ -557,16 +712,14 @@ Create unforgettable memories with comfort, fun and nature.
     
     </a>
     
-        
- 
-    
-    
     <a href="https://wa.me/918106909167" target="_blank">
+    💬 WhatsApp 1
+    </a>
     <a href="https://wa.me/919000006781" target="_blank">
+    💬 WhatsApp 2
+    </a>
     <a href="https://wa.me/918886981718" target="_blank">
-
-    💬 WhatsApp
-    
+    💬 WhatsApp 3
     </a>
     
     
@@ -654,21 +807,21 @@ Create unforgettable memories with comfort, fun and nature.
     
     
     
-    <form>
+    <form id="booking-form">
     
     
-    <input type="text" placeholder="Your Name" required>
-    
-    
-    
-    
-    <input type="tel" placeholder="Phone Number" required>
+    <input type="text" id="booking-name" placeholder="Your Name" required>
     
     
     
     
+    <input type="tel" id="booking-phone" placeholder="Phone Number" required>
     
-    <input type="email" placeholder="Email">
+    
+    
+    
+    
+    <input type="email" id="booking-email" placeholder="Email">
     
     
     
@@ -678,7 +831,7 @@ Create unforgettable memories with comfort, fun and nature.
     Check In Date
     </label>
     
-    <input type="date">
+    <input type="date" id="booking-checkin" required>
     
     
     
@@ -688,19 +841,19 @@ Create unforgettable memories with comfort, fun and nature.
     Check Out Date
     </label>
     
-    <input type="date">
+    <input type="date" id="booking-checkout" required>
     
     
     
     
     
-    <input type="number" placeholder="Number of Guests">
+    <input type="number" id="booking-guests" placeholder="Number of Guests" required>
     
     
     
     
     
-    <textarea placeholder="Special Requests"></textarea>
+    <textarea id="booking-requests" placeholder="Special Requests"></textarea>
     
     
     
@@ -724,8 +877,7 @@ Create unforgettable memories with comfort, fun and nature.
     <!-- ================= WHATSAPP FLOAT BUTTON ================= -->
     
     
-    <a href="https://wa.me/+918106909167" target="_blank">💬 WhatsApp 1</a>
-    <a href="https://wa.me/+919000006781" target="_blank">💬 WhatsApp 2</a>
+    <a href="https://wa.me/+918106909167" class="whatsapp" target="_blank" title="WhatsApp Chat">💬</a>
    
    
     

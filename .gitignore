@@ -13,3 +13,5 @@ temp*
 
 # Ignore GitHub archive or generated files
 *.zip
+.vercel
+.env*
