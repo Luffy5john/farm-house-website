@@ -19,11 +19,17 @@
     scroll-behavior: smooth;
 }
 
+html {
+    overflow-x: hidden;   /* Required alongside body — mobile WebKit scrolls html, not body */
+    max-width: 100%;
+}
+
 body {
     background-color: var(--bg-cream);
     color: var(--text-dark);
     line-height: 1.7;
     overflow-x: hidden;
+    max-width: 100%;
 }
 
 h1, h2, h3, h4, .serif-font {
@@ -213,6 +219,9 @@ header {
     inset: 0;
     overflow: hidden;
     z-index: 0;
+    /* CSS containment: prevents internal content (incl. composited GPU layers)
+       from bleeding outside this box and widening the page scroll area */
+    contain: layout paint;
 }
 
 /* The actual panoramic image — sized to fill height; JS pans it horizontally */
@@ -813,16 +822,15 @@ footer {
         padding: 15px 20px !important;
     }
 
+    /* Hero section on mobile — update height only; text handled by .hero-content selectors below */
     header {
         height: 55vh;
         min-height: 340px;
-        padding-top: 60px;
-        background-attachment: scroll !important;
-        background-position: center center !important;
-        background-size: cover !important;
+        /* Remove stale background properties — hero now uses <img> not CSS background */
     }
 
-    header p.hero-subtitle {
+    /* Hero text sizes on mobile (now inside .hero-content wrapper) */
+    .hero-content p.hero-subtitle {
         font-size: 11px !important;
         margin-bottom: 12px !important;
         letter-spacing: 1.5px !important;
@@ -832,7 +840,7 @@ footer {
         line-height: 1.4 !important;
     }
 
-    header h1 {
+    .hero-content h1 {
         font-size: 28px !important;
         margin-bottom: 12px !important;
         line-height: 1.3 !important;
@@ -840,14 +848,14 @@ footer {
         max-width: 90vw !important;
     }
     
-    header p.hero-tagline {
+    .hero-content p.hero-tagline {
         font-size: 14px !important;
         margin-bottom: 25px !important;
         width: 100% !important;
         max-width: 90vw !important;
     }
 
-    header .btn-primary {
+    .hero-content .btn-primary {
         padding: 12px 30px !important;
         font-size: 15px !important;
     }
