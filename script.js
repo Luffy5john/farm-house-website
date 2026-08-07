@@ -255,7 +255,15 @@ if(bookingForm){
             return;
         }
 
-        // Save to Supabase if connected
+        // Validate year is reasonable (between 2026 and 2035) to prevent input typo bugs
+        const checkInYear = new Date(checkIn).getFullYear();
+        const checkOutYear = new Date(checkOut).getFullYear();
+        if (checkInYear < 2026 || checkInYear > 2035 || checkOutYear < 2026 || checkOutYear > 2035) {
+            alert("Please select a valid check-in and check-out date.");
+            return;
+        }
+
+        // Save to Supabase (Single Source of Truth)
         if (supabaseClient) {
             try {
                 const { error } = await supabaseClient.from('bookings').insert([{
@@ -271,7 +279,8 @@ if(bookingForm){
                 if (error) throw error;
             } catch (err) {
                 console.error("Booking DB save failed:", err);
-                // Continue — still send WhatsApp notification below
+                alert("Failed to submit reservation. Please try again or contact us directly.");
+                return; // HALT execution: do not trigger notifications if database save failed
             }
         }
 
