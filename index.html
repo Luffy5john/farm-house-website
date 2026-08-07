@@ -42,10 +42,32 @@
 
     <!-- ================= HEADER / HERO ================= -->
     <header id="home">
-        <p class="hero-subtitle">Enjoy Weekends With Family &amp; Friends</p>
-        <h1>A Boutique Escape Into Nature</h1>
-        <p class="hero-tagline">Experience Country Living — Away From The City</p>
-        <a href="#booking" class="btn-primary">Book Now</a>
+        <!-- Panorama image track — pans horizontally on drag/swipe -->
+        <div class="panorama-track" id="panorama-track">
+            <img
+                src="hero-bg.jpg"
+                alt="Aerial panoramic view of Divi's Eco Stay farmhouse property and lush green surroundings"
+                class="panorama-img"
+                id="panorama-img"
+                draggable="false"
+            >
+            <div class="panorama-overlay"></div>
+        </div>
+
+        <!-- Hero text content — stays centered regardless of pan position -->
+        <div class="hero-content">
+            <p class="hero-subtitle">Enjoy Weekends With Family &amp; Friends</p>
+            <h1>A Boutique Escape Into Nature</h1>
+            <p class="hero-tagline">Experience Country Living — Away From The City</p>
+            <a href="#booking" class="btn-primary">Book Now</a>
+        </div>
+
+        <!-- Swipe hint: shown once on mobile, fades out after 3 s -->
+        <div class="swipe-hint" id="swipe-hint" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>Swipe to explore</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+        </div>
     </header>
 
     <!-- ================= SOCIAL PROOF STRIP ================= -->
@@ -327,5 +349,132 @@
 
     <!-- Client Script -->
     <script src="script.js"></script>
+
+    <!-- ================= PANORAMA HERO CONTROLLER ================= -->
+    <script>
+    (function initPanorama() {
+        const track = document.getElementById('panorama-track');
+        const img   = document.getElementById('panorama-img');
+        const hint  = document.getElementById('swipe-hint');
+        if (!track || !img) return;
+
+        let panOffset   = 0;     // current translateX (0 = left edge, negative = panned right)
+        let maxPan      = 0;     // maximum pan distance (negative)
+        let autoPanDir  = -1;    // -1 pans right through image, +1 pans back left
+        let autoPaused  = false;
+        const AUTO_SPEED = 0.35; // pixels per animation frame
+
+        /* Calculate how far the image extends beyond the container */
+        function updateBounds() {
+            maxPan = Math.min(0, track.offsetWidth - img.offsetWidth);
+            panOffset = Math.max(maxPan, Math.min(0, panOffset));
+            applyPan();
+        }
+
+        function applyPan() {
+            img.style.transform = 'translateX(' + panOffset + 'px)';
+        }
+
+        img.addEventListener('load', updateBounds);
+        window.addEventListener('resize', updateBounds);
+        if (img.complete) updateBounds();
+
+        /* ── Auto-pan (Ken Burns-style sweep) ── */
+        function autoPanLoop() {
+            if (!autoPaused && maxPan < 0) {
+                panOffset += AUTO_SPEED * autoPanDir;
+                if (panOffset <= maxPan) { panOffset = maxPan; autoPanDir = 1; }
+                if (panOffset >= 0)      { panOffset = 0;       autoPanDir = -1; }
+                applyPan();
+            }
+            requestAnimationFrame(autoPanLoop);
+        }
+        requestAnimationFrame(autoPanLoop);
+
+        let resumeTimer = null;
+        function pauseAuto() {
+            autoPaused = true;
+            clearTimeout(resumeTimer);
+        }
+        function resumeAuto(delay) {
+            clearTimeout(resumeTimer);
+            resumeTimer = setTimeout(function() { autoPaused = false; }, delay || 2500);
+        }
+
+        /* ── Touch / swipe (mobile) ── */
+        var touchStartX = 0, touchStartY = 0, touchStartPan = 0, swiping = false;
+
+        track.addEventListener('touchstart', function(e) {
+            touchStartX   = e.touches[0].clientX;
+            touchStartY   = e.touches[0].clientY;
+            touchStartPan = panOffset;
+            swiping       = false;
+            pauseAuto();
+            if (hint) { hint.style.opacity = '0'; hint.style.transition = 'opacity 0.3s'; }
+        }, { passive: true });
+
+        track.addEventListener('touchmove', function(e) {
+            var dx = e.touches[0].clientX - touchStartX;
+            var dy = e.touches[0].clientY - touchStartY;
+            /* Only hijack horizontal swipes; let vertical scroll bubble */
+            if (!swiping && Math.abs(dy) > Math.abs(dx)) return;
+            swiping = true;
+            panOffset = Math.min(0, Math.max(maxPan, touchStartPan + dx));
+            applyPan();
+        }, { passive: true });
+
+        track.addEventListener('touchend', function() {
+            resumeAuto(3500);
+        }, { passive: true });
+
+        /* ── Mouse drag (desktop) ── */
+        var dragging = false, dragStartX = 0, dragStartPan = 0;
+        track.style.cursor = 'grab';
+
+        track.addEventListener('mousedown', function(e) {
+            dragging     = true;
+            dragStartX   = e.clientX;
+            dragStartPan = panOffset;
+            track.style.cursor = 'grabbing';
+            pauseAuto();
+            e.preventDefault();
+        });
+
+        window.addEventListener('mousemove', function(e) {
+            if (!dragging) return;
+            var dx = e.clientX - dragStartX;
+            panOffset = Math.min(0, Math.max(maxPan, dragStartPan + dx));
+            applyPan();
+        });
+
+        window.addEventListener('mouseup', function() {
+            if (!dragging) return;
+            dragging = false;
+            track.style.cursor = 'grab';
+            resumeAuto(2500);
+        });
+
+        /* ── Scroll wheel / trackpad horizontal (desktop) ── */
+        track.addEventListener('wheel', function(e) {
+            /* Accept horizontal scroll from trackpad or Shift+Wheel */
+            var delta = e.deltaX !== 0 ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+            if (delta === 0) return;
+            e.preventDefault();
+            pauseAuto();
+            panOffset = Math.min(0, Math.max(maxPan, panOffset - delta * 1.2));
+            applyPan();
+            resumeAuto(2500);
+        }, { passive: false });
+
+        /* Hint auto-hide after 3.5 s (CSS animation handles opacity, this removes from layout) */
+        if (hint) {
+            setTimeout(function() {
+                hint.style.opacity = '0';
+                hint.style.transition = 'opacity 0.6s ease';
+                setTimeout(function() { hint.style.display = 'none'; }, 700);
+            }, 3500);
+        }
+    })();
+    </script>
 </body>
 </html>

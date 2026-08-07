@@ -197,24 +197,71 @@ p {
     transform: translateY(-9px) rotate(-45deg);
 }
 
-/* ================= HEADER & HERO ================= */
+/* ================= HEADER & HERO PANORAMA ================= */
 header {
-    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url("hero-bg.jpg");
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    position: relative;
     height: 70vh;
     min-height: 480px;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* ── Panorama image track ── */
+.panorama-track {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* The actual panoramic image — sized to fill height; JS pans it horizontally */
+.panorama-img {
+    height: 100%;
+    width: auto;
+    min-width: 100%;
+    display: block;
+    object-fit: cover;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+    transform: translateX(0);
+}
+
+/* Dark gradient overlay keeps text readable over the image */
+.panorama-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.55) 0%,
+        rgba(0, 0, 0, 0.28) 50%,
+        rgba(0, 0, 0, 0.55) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ── Hero text content — always centered, sits above the track ── */
+.hero-content {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    color: white;
-    text-align: center;
     padding: 0 20px;
+    pointer-events: none; /* clicks pass through to the track for dragging */
 }
 
-header p.hero-subtitle {
+/* Re-enable pointer events only on interactive elements */
+.hero-content a,
+.hero-content button {
+    pointer-events: auto;
+}
+
+.hero-content p.hero-subtitle {
     font-size: 16px;
     text-transform: uppercase;
     letter-spacing: 4px;
@@ -222,7 +269,7 @@ header p.hero-subtitle {
     margin-bottom: 20px;
 }
 
-header h1 {
+.hero-content h1 {
     font-size: 60px;
     color: white;
     margin-bottom: 20px;
@@ -230,12 +277,49 @@ header h1 {
     line-height: 1.2;
 }
 
-header p.hero-tagline {
+.hero-content p.hero-tagline {
     font-size: 20px;
     color: rgba(255, 255, 255, 0.85);
     margin-bottom: 35px;
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
+}
+
+/* ── Swipe hint (mobile only) ── */
+.swipe-hint {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(0, 0, 0, 0.28);
+    padding: 8px 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+/* Hide swipe hint on desktop — drag cursor is self-explanatory */
+@media (min-width: 769px) {
+    .swipe-hint { display: none !important; }
+}
+
+/* Mobile responsive hero text sizing */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 32px; }
+    .hero-content p.hero-subtitle { font-size: 12px; letter-spacing: 3px; }
+    .hero-content p.hero-tagline { font-size: 16px; }
 }
 
 /* Terracotta CTA Button */
