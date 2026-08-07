@@ -56,7 +56,7 @@
         /* Mobile Responsive Adjustments */
         @media(max-width: 768px) {
             table {
-                min-width: 750px; /* Forces table scrolling to prevent column collapse */
+                min-width: 850px; /* Increased to accommodate the new column without squeezing */
             }
             .btn-action {
                 padding: 12px 18px; /* Larger touch targets (>= 44px) */
@@ -77,12 +77,13 @@
                 max-width: 1400px !important;
                 padding: 40px !important;
             }
-            th:nth-child(1), td:nth-child(1) { width: 30%; } /* Guest name & email */
-            th:nth-child(2), td:nth-child(2) { width: 15%; } /* Contact phone */
-            th:nth-child(3), td:nth-child(3) { width: 20%; } /* Dates */
-            th:nth-child(4), td:nth-child(4) { width: 10%; } /* Guests count */
-            th:nth-child(5), td:nth-child(5) { width: 10%; } /* Status */
-            th:nth-child(6), td:nth-child(6) { width: 15%; } /* Actions */
+            th:nth-child(1), td:nth-child(1) { width: 25%; } /* Guest name & email */
+            th:nth-child(2), td:nth-child(2) { width: 12%; } /* Contact phone */
+            th:nth-child(3), td:nth-child(3) { width: 15%; } /* Dates */
+            th:nth-child(4), td:nth-child(4) { width: 8%; }  /* Guests count */
+            th:nth-child(5), td:nth-child(5) { width: 18%; } /* Received On */
+            th:nth-child(6), td:nth-child(6) { width: 10%; } /* Status */
+            th:nth-child(7), td:nth-child(7) { width: 12%; } /* Actions */
         }
     </style>
 </head>
@@ -121,13 +122,14 @@
                             <th>Phone</th>
                             <th>Dates (In → Out)</th>
                             <th>Guests</th>
+                            <th>Received On</th>
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody id="bookings-table-body">
                         <tr>
-                            <td colspan="6" style="text-align: center; color: #888;">Loading bookings...</td>
+                            <td colspan="7" style="text-align: center; color: #888;">Loading bookings...</td>
                         </tr>
                     </tbody>
                 </table>
@@ -252,7 +254,7 @@
         // Render Table Rows
         function renderTable(bookings) {
             if (!bookings || bookings.length === 0) {
-                tableBody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #888;">No bookings found.</td></tr>`;
+                tableBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: #888;">No bookings found.</td></tr>`;
                 return;
             }
 
@@ -266,6 +268,7 @@
                     <td><a href="tel:${b.phone}">${escapeHtml(b.phone)}</a></td>
                     <td>${b.check_in} → ${b.check_out}</td>
                     <td>${b.guests}</td>
+                    <td style="color: #555; font-size: 13px;">${formatReceivedOn(b.created_at)}</td>
                     <td><span class="status-badge status-${b.status}">${b.status}</span></td>
                     <td>
                         ${b.status !== 'confirmed' ? `<button class="btn-action btn-confirm" onclick="updateStatus('${b.id}', 'confirmed')">Confirm</button>` : ''}
@@ -300,6 +303,31 @@
             return String(str).replace(/[&<>"']/g, function(m) {
                 return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
             });
+        }
+
+        // Format created_at to readable IST format
+        function formatReceivedOn(dateStr) {
+            if (!dateStr) return 'N/A';
+            try {
+                const date = new Date(dateStr);
+                if (isNaN(date.getTime())) return 'N/A';
+                
+                const options = {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true,
+                    timeZone: 'Asia/Kolkata'
+                };
+                
+                return new Intl.DateTimeFormat('en-IN', options)
+                    .format(date)
+                    .replace(/\s(am|pm)$/i, (m) => m.toUpperCase());
+            } catch (e) {
+                return 'N/A';
+            }
         }
     </script>
 </body>
