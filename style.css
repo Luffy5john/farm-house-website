@@ -224,13 +224,17 @@ header {
     contain: layout paint;
 }
 
-/* The actual panoramic image — sized to fill height; JS pans it horizontally */
+/* The actual panoramic image — position:absolute removes it from normal flow
+   so it CANNOT contribute to scroll width regardless of how wide it renders.
+   JS pans it horizontally via transform. */
 .panorama-img {
+    position: absolute;   /* ← ROOT CAUSE FIX: out of flow, zero layout impact on scroll width */
+    top: 0;
+    left: 0;
     height: 100%;
     width: auto;
     min-width: 100%;
     display: block;
-    object-fit: cover;
     will-change: transform;
     user-select: none;
     -webkit-user-drag: none;
