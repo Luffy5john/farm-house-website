@@ -275,6 +275,19 @@ if(bookingForm){
             }
         }
 
+        // Send notification to admin via Vercel serverless function (handles email & automated WhatsApp)
+        try {
+            await fetch('/api/notify', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ name, phone, checkIn, checkOut, guests, requests })
+            });
+        } catch (err) {
+            console.error("Failed to trigger backend notifications:", err);
+        }
+
         // Always notify owner via WhatsApp (works online and offline)
         notifyOwnerWhatsApp(name, phone, checkIn, checkOut, guests, requests);
 
